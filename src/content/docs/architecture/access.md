@@ -40,6 +40,7 @@ Argo CD's local `admin` account is disabled: admins sign in with GitHub, emergen
 ## What stays shared, said plainly
 
 - **The cluster owner's admin certificate**, on their own machine: it creates the cluster and issues break-glass certificates. On a real cluster, it would be kept offline.
-- **OpenBao's root token**: its dev mode requires one, and the platform uses it to configure OpenBao. People sign in through Dex instead. A prod-like OpenBao is on the roadmap.
+- **OpenBao's unseal key**: OpenBao has no root token (it initializes itself and revokes it; Crossplane signs in with its ServiceAccount), but it unseals itself with a key kept in a `Secret` of the same cluster. Anyone who can read it can decrypt a copy of OpenBao's storage. In the cloud, a KMS key takes its place.
+- **The installation's age key**, on the installer's machine and in the cluster: it decrypts the installation's secrets in Git.
 
 Reference: [`docs/access.md`](https://github.com/idPlatformKit/Orchestrator/blob/main/docs/access.md).

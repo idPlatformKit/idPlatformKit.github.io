@@ -49,8 +49,8 @@ IdPlatformKit status
 
 Open
   Portal    https://portal.127.0.0.1.nip.io   sign in with GitHub (a member of idpk-test)
-  Argo CD   https://argocd.127.0.0.1.nip.io   admin / <generated password>
-  OpenBao   https://openbao.127.0.0.1.nip.io/ui   token root-local-dev
+  Argo CD   https://argocd.127.0.0.1.nip.io   Log in via GitHub
+  OpenBao   https://openbao.127.0.0.1.nip.io/ui   OIDC: role admin, or tenant-<name>
 ```
 
 If your browser doesn't trust the local CA yet, `make status` says so: run `make local-ca-trust` once per machine (it asks for sudo). Firefox keeps its own store: import `.local-ca/ca.crt` there.

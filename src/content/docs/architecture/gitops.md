@@ -16,17 +16,24 @@ One root Application, `platform`, renders a Helm chart of child Applications. Sy
 
 | Wave | Applications |
 |---|---|
-| -2 | `crossplane`, `cert-manager`, `envoy-gateway` |
-| -1 | `postgres-server`, `openbao-server`, `external-secrets`, `backstage-reader`, `gateway`, `argocd-route` |
-| 0 | `providers` |
-| 1 | `compositions` |
+| -3 | `sops-secrets-operator`, `platform-namespaces`, `backstage-reader` |
+| -2 | `installation-secrets`: the installation's encrypted secrets; `crossplane`, `cert-manager`, `envoy-gateway`, `kyverno` |
+| -1 | `postgres-server`, `openbao-server`, `external-secrets`, `policies`, `gateway`, `argocd-route` |
+| 0 | `providers`, `dex`, `access`, `portal` |
+| 1 | `compositions`, `installation`, `openbao-sso` |
 | 2 | `instances`: the claims |
 
 Charts come from upstream; their values come from the same `platform/*/values.yaml` files the direct install uses, through multi-source Applications.
 
-## Bootstrap Secrets, deliberately not in Git
+## The installation's secrets, encrypted in Git
 
-The Postgres admin password, the OpenBao token and the local CA's key pair must exist before anything can use them, External Secrets Operator included. `make bootstrap-secrets` creates them imperatively, with the same fixed dev values as the direct install. It's a bootstrap stopgap, documented as such.
+The platform's own credentials (the OAuth Apps, the Postgres admin password, OpenBao's unseal key, the OIDC client secrets) are in the installation's instances repository, `secrets/`, encrypted with [SOPS](https://getsops.io/): only the values, so names and keys stay readable in a review. `make setup` writes them. Argo CD syncs them early (wave -2) and [sops-secrets-operator](https://github.com/isindir/sops-secrets-operator) turns them into Kubernetes `Secret`s, before Postgres and OpenBao start.
+
+Three things stay outside Git, applied by `make up`: the age key that decrypts the rest (a cloud KMS key will take its place), the local CA (per machine) and the portal's GitHub token, which is the installer's own and has no place in a repository, even encrypted.
+
+The operator decrypts a `SopsSecret` in any namespace and doesn't check the SOPS signature, by design. A ciphertext copied from the repository into a team's namespace would become a `Secret` the team can read. A Kyverno policy keeps `SopsSecret`s in the five platform namespaces that need them. A first check with the `sops` CLI, which does refuse a moved ciphertext, had suggested this wasn't needed: the operator behaves differently.
+
+Reference: [`docs/secrets.md`](https://github.com/idPlatformKit/Orchestrator/blob/main/docs/secrets.md).
 
 ## What was learned on the way
 
