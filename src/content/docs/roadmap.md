@@ -23,7 +23,7 @@ Each milestone is a [`roadmap` issue](https://github.com/idPlatformKit/Orchestra
 ## In progress
 
 - **The "new app" golden path** ([#24](https://github.com/idPlatformKit/Orchestrator/issues/24)). An app's `app.yaml` is the spec of an `App`: its components (HTTPS services, workers, scheduled tasks), its Postgres database and a migration that must succeed before a new version rolls out. The portal's New app template creates the repository; its CI deploys to staging, then promotes the same image to prod. [`idpk dev`](https://github.com/idPlatformKit/idpk) runs the app locally with the same environment. Next: skeletons in other languages.
-- **A cloud target** ([#38](https://github.com/idPlatformKit/Orchestrator/issues/38)). The same platform APIs on one cloud cluster, created and destroyed on demand so nothing runs (or costs) by default: a managed Postgres behind the same composition, OpenBao unsealed by the cloud's KMS, workload identity, a real domain. The configurable domain, OpenBao without a root token and encrypted secrets were its first steps; the cluster itself is next.
+- **A cloud target** ([#38](https://github.com/idPlatformKit/Orchestrator/issues/38)). The same platform APIs on one GKE cluster, created and destroyed on demand: Cloud SQL behind the same `PostgresDatabase` API, OpenBao unsealed by Cloud KMS, Let's Encrypt, workload identity, a real domain. It runs end to end, for about €0.18 an hour ([Run it on GCP](/start/run-on-gcp/)). Still to do: destroying a forgotten cluster automatically, and kubectl as yourself on GKE.
 
 ## Next
 

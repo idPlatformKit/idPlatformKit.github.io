@@ -35,6 +35,7 @@ export default defineConfig({
 					items: [
 						{ label: 'What IdPlatformKit is', slug: 'start/what-is-idpk' },
 						{ label: 'Install it on your laptop', slug: 'start/run-locally' },
+						{ label: 'Run it on GCP', slug: 'start/run-on-gcp' },
 					],
 				},
 				{
